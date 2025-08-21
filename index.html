@@ -146,6 +146,107 @@
             height: auto; 
             display: block; 
         }
+        /* Estilos para o modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #aaa;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .close:hover {
+            color: #000;
+        }
+        
+        .modal h2 {
+            color: #84BD00;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        
+        .modal h3 {
+            color: #6d2077;
+            margin: 25px 0 15px 0;
+            font-size: 18px;
+        }
+        
+        .modal p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .modal table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        
+        .modal th, .modal td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .modal th {
+            background-color: #84BD00;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .modal tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .modal .referencias {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #e1e5e9;
+        }
+        
+        .modal .referencias h3 {
+            color: #6d2077;
+        }
+        
+        .modal .referencias ol {
+            padding-left: 20px;
+        }
+        
+        .modal .referencias li {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
         @media print {
             body { margin: 0; }
             h1, form, #adicionar-recurso, button { display: none !important; }
@@ -158,6 +259,9 @@
     <div class="container">
         <div class="cabecalho-imagem">
             <img src="top.png" alt="Cabeçalho da Calculadora" style="max-width: 100%; height: auto;">
+        </div>
+        <div style="text-align: center; margin: 20px 0;">
+            <button type="button" id="btn-saiba-mais" style="background-color: #6d2077; color: white; border: none; border-radius: 6px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: 'Inter', Arial, sans-serif; transition: background-color 0.3s ease;">Saiba mais</button>
         </div>
         <div class="conteudo-formulario">
             <div id="cabecalho-relatorio" class="cabecalho-relatorio"></div>
@@ -178,6 +282,108 @@
         </div>
         </div>
     </div>
+    
+    <!-- Modal Saiba Mais -->
+    <div id="modal-saiba-mais" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Como calcular a carga horária de cursos EaD</h2>
+            
+            <p>Aprender a distância exige mais do que simplesmente disponibilizar conteúdos online. A definição da carga horária de um curso EaD deve considerar não apenas a extensão dos materiais, mas também o modo como o estudante os consome e interage com eles. Diferentes formatos — síncronos ou assíncronos — demandam ritmos de estudo, níveis de autonomia e estratégias de concentração distintos. Por isso, calcular a carga horária de forma realista e adequada é essencial para garantir tanto a qualidade da formação quanto o equilíbrio entre estudo e rotina profissional dos alunos.</p>
+            
+            <p>Nosso cérebro não consegue se manter concentrado por mais de duas horas seguidas sem perder eficiência. Por isso, fazer pequenas pausas é fundamental para recuperar a energia mental, manter o foco e aproveitar melhor o aprendizado (KASTRUP; SANCOVSCHI, 2013, p. 194). Essas pausas se tornam mais frequentes quando falamos em educação profissional/corporativa, onde o estudante por vezes consome o curso em ambiente profissional e é forçado a pausar os estudos para realizar as demandas relativas ao seu trabalho. E quando falamos em estudo assíncrono, a pausa envolve a retoma posterior do conteúdo e essa retomada exige do aluno uma contextualização, uma releitura. Por isso, ao contrário da aula síncrona, ou presencial, o conteúdo assíncrono/EaD possui uma carga horária ostensiva.</p>
+            
+            <p>Outros pontos a serem considerados incluem a autonomia exigida do aluno em ambientes assíncronos. No EaD, o estudante precisa gerenciar seu próprio tempo, organizar a sequência de estudo, priorizar atividades e manter disciplina, o que aumenta naturalmente o tempo total dedicado ao estudo (Grossi, Fonseca, & Lyra, 2024, passim).</p>
+            
+            <p>Além desses fatores, é fundamental considerar as diferentes dificuldades de aprendizagem que podem impactar o tempo de estudo. Questões como a fluência na leitura, a necessidade de releitura de textos ou a adaptação a recursos multimodais influenciam diretamente a forma como cada estudante acompanha os conteúdos (Silva; Alves; Britto, 2023). Nesse contexto, as tecnologias assistivas desempenham um papel essencial, oferecendo recursos que ampliam a acessibilidade e permitem que os alunos aprendam em condições mais equitativas. Assim, ao calcular a carga horária de um curso EaD, é preciso levar em conta não apenas a estrutura pedagógica, mas também a diversidade de perfis e necessidades dos aprendizes.</p>
+            
+            <h3>Tabela de Referência para Cálculo de Carga Horária</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Recurso</th>
+                        <th>Métrica</th>
+                        <th>Baixa Complexidade</th>
+                        <th>Média Complexidade</th>
+                        <th>Alta Complexidade</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Vídeo/Podcast</td>
+                        <td>1 minuto</td>
+                        <td>1 minuto</td>
+                        <td>2 minutos</td>
+                        <td>3 minutos</td>
+                    </tr>
+                    <tr>
+                        <td>Frame/Slide</td>
+                        <td>1 frame</td>
+                        <td>5 minutos</td>
+                        <td>7 minutos</td>
+                        <td>10 minutos</td>
+                    </tr>
+                    <tr>
+                        <td>Texto/Ebook</td>
+                        <td>PPM (palavra por minuto)</td>
+                        <td>200 PPM</td>
+                        <td>150 PPM</td>
+                        <td>100 PPM</td>
+                    </tr>
+                    <tr>
+                        <td>Quiz</td>
+                        <td>questão</td>
+                        <td>5 minutos¹</td>
+                        <td>15 minutos²</td>
+                        <td>30 minutos³</td>
+                    </tr>
+                    <tr>
+                        <td>Questão discursiva</td>
+                        <td>questão</td>
+                        <td>15 minutos⁴</td>
+                        <td>30 minutos⁵</td>
+                        <td>60 minutos⁶</td>
+                    </tr>
+                    <tr>
+                        <td>Infográfico</td>
+                        <td>1 infográfico</td>
+                        <td>20 minutos</td>
+                        <td>40 minutos</td>
+                        <td>60 minutos</td>
+                    </tr>
+                    <tr>
+                        <td>Imagem</td>
+                        <td>1 imagem</td>
+                        <td>3 minutos</td>
+                        <td>5 minutos</td>
+                        <td>8 minutos</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div style="font-size: 12px; margin-top: 15px; color: #666;">
+                <p><strong>Notas:</strong></p>
+                <p>¹ Questão que estimule o aluno a recordar e compreender o conteúdo já estudado, contemplando as duas primeiras etapas da Taxonomia de Bloom.</p>
+                <p>² Questão que leve o aluno a aplicar os conhecimentos adquiridos em situações práticas e a analisar informações, identificando relações, padrões ou diferenças.</p>
+                <p>³ Questões que exijam maior esforço cognitivo, incentivando o aluno a avaliar criticamente situações e a criar soluções ou propostas originais, de acordo com as duas últimas etapas da Taxonomia de Bloom (avaliar e criar).</p>
+                <p>⁴ Questão discursiva que estimule o aluno a recordar e compreender o conteúdo já estudado, identificando conceitos e explicando ideias centrais.</p>
+                <p>⁵ Questão discursiva que leve o aluno a aplicar conhecimentos adquiridos em situações práticas e a analisar informações, identificando relações, padrões ou diferenças.</p>
+                <p>⁶ Questão discursiva que exija maior esforço cognitivo, incentivando o aluno a avaliar criticamente situações e a criar soluções ou propostas originais.</p>
+            </div>
+            
+            <div class="referencias">
+                <h3>REFERÊNCIAS BIBLIOGRÁFICAS</h3>
+                <ol>
+                    <li>BRYSBAERT, Marc. How many words do we read per minute? A review and meta-analysis of reading rate. Psychonomic Bulletin & Review, [S.l.], v. 27, n. 1, p. 1-11, 2020. Disponível em: https://doi.org/10.3758/s13423-019-01690-4. Acesso em: 19 ago. 2025.</li>
+                    <li>GROSSI, Marcia Gorett Ribeiro; FONSECA, Renata Gadoni Porto; LYRA, Letícia Ribeiro. O lugar da autonomia na Educação a Distância. Revista Brasileira de Aprendizagem Aberta e a Distância, [S. l.], v. 23, n. Especial, 2024. DOI: 10.17143/rbaad.v23iEspecial.704. Disponível em: https://seer.abed.net.br/RBAAD/article/view/704. Acesso em: 18 ago. 2025.</li>
+                    <li>MADRUGA, Roberto. Como calcular a carga horária de estudo para cursos online. ConQuist. Disponível em: https://conquist.com.br/labs-de-inovacao/como-calcular-a-carga-horaria-de-estudo-para-cursos-online/?utm_source=chatgpt.com. Acesso em: 19 ago. 2025.</li>
+                    <li>SANCOVSCHI, B.; KASTRUP, V. Práticas de estudo contemporâneas e a aprendizagem da atenção. Psicologia & Sociedade, v. 25, n. 1, p. 193–202, 2013.</li>
+                    <li>SILVA, S. L. DA .; ALVES, L. M.; BRITTO, D. B. DE O. E .. Perfil da fluência na fala espontânea, leitura e no reconto de textos de adultos que gaguejam. CoDAS, v. 35, n. 5, p. e20220009, 2023.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+    
     <script>
         const containerRecursos = document.getElementById('recursos-container');
         const botaoAdicionar = document.getElementById('adicionar-recurso');
@@ -453,6 +659,35 @@
             const tituloFinal = titulo || 'Relatório de Carga Horária';
             cabecalho.innerHTML = `<h2>${tituloFinal}</h2><div>Data: ${dataStr}</div>`;
             cabecalho.style.display = 'block';
+        });
+        
+        // Funcionalidade do modal "Saiba Mais"
+        const modal = document.getElementById('modal-saiba-mais');
+        const btnSaibaMais = document.getElementById('btn-saiba-mais');
+        const span = document.getElementsByClassName('close')[0];
+        
+        // Abrir modal
+        btnSaibaMais.onclick = function() {
+            modal.style.display = 'block';
+        }
+        
+        // Fechar modal com X
+        span.onclick = function() {
+            modal.style.display = 'none';
+        }
+        
+        // Fechar modal clicando fora dele
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+        
+        // Fechar modal com ESC
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && modal.style.display === 'block') {
+                modal.style.display = 'none';
+            }
         });
     </script>
 </body>
