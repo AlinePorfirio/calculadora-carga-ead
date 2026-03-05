@@ -1,133 +1,694 @@
-<!DOCTYPE html><!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-br">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Beehome Login</title>
-
-<style>
-body{
-    margin:0;
-    font-family: Arial, Helvetica, sans-serif;
-    background:#1c1c1f;
-    color:white;
-    display:flex;
-    justify-content:center;
-    align-items:flex-start;
-    height:100vh;
-}
-
-.container{
-    width:360px;
-    padding:60px 25px;
-}
-
-.logo{
-    display:flex;
-    flex-direction:row; /* mesma linha */
-    align-items:center;
-    justify-content:center;
-    gap:12px;
-    margin-bottom:60px;
-}
-
-.logo img{
-    height:50px;
-}
-
-.logo-text{
-    font-size:42px;
-    font-weight:600;
-    color:#e6e6e6;
-    letter-spacing:1px;
-}
-
-.label{
-    font-size:12px;
-    color:#9aa0a6;
-    letter-spacing:1px;
-    margin-bottom:10px;
-}
-
-.input-box{
-    background:#2a2a2e;
-    border-radius:10px;
-    padding:15px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    margin-bottom:10px;
-}
-
-.input-box input{
-    background:none;
-    border:none;
-    outline:none;
-    color:white;
-    font-size:16px;
-    width:70%;
-}
-
-.domain{
-    color:#bdbdbd;
-    font-size:14px;
-}
-
-.helper{
-    color:#9aa0a6;
-    font-size:12px;
-    line-height:1.4;
-    margin-bottom:30px;
-}
-
-.button{
-    width:100%;
-    background:#3d6fb6;
-    border:none;
-    padding:16px;
-    border-radius:12px;
-    font-weight:600;
-    letter-spacing:1px;
-    color:white;
-    cursor:pointer;
-}
-
-.footer{
-    position:absolute;
-    bottom:15px;
-    font-size:12px;
-    color:#9aa0a6;
-}
-</style>
+    <meta charset="UTF-8">
+    <title>Calculadora de Carga Horária EAD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', Arial, sans-serif; margin: 0; background-color: #f8f9fa; }
+        .container { max-width: 100%; margin: 0; }
+        .conteudo-formulario { 
+            max-width: 600px; 
+            margin: 0 auto; 
+            padding: 30px 20px; 
+        }
+        label { 
+            display: block; 
+            width: 100%; 
+            margin-bottom: 8px; 
+            font-weight: 500; 
+            color: #333; 
+            font-size: 14px; 
+        }
+        select, input, textarea { 
+            display: block; 
+            width: 100%; 
+            margin-bottom: 15px; 
+            padding: 12px; 
+            border: 2px solid #e1e5e9; 
+            border-radius: 8px; 
+            font-family: 'Inter', Arial, sans-serif; 
+            font-size: 14px; 
+            transition: border-color 0.3s ease; 
+            box-sizing: border-box; 
+        }
+        select:focus, input:focus, textarea:focus { 
+            outline: none; 
+            border-color: #84BD00; 
+            box-shadow: 0 0 0 3px rgba(132, 189, 0, 0.1); 
+        }
+        button { 
+            width: 100%; 
+            padding: 14px; 
+            background-color: #84BD00; 
+            color: white; 
+            border: none; 
+            border-radius: 8px; 
+            font-family: 'Inter', Arial, sans-serif; 
+            font-weight: 500; 
+            font-size: 16px; 
+            cursor: pointer; 
+            transition: background-color 0.3s ease; 
+            margin-bottom: 10px; 
+        }
+        button:hover { 
+            background-color: #6ba000; 
+        }
+        button.remover { 
+            background-color: #6d2077; 
+            font-size: 14px; 
+            padding: 10px; 
+            margin-top: 10px; 
+        }
+        button.remover:hover { 
+            background-color: #5a1a62; 
+        }
+        .botoes-acoes { 
+            display: flex; 
+            gap: 10px; 
+            margin-top: 20px; 
+        }
+        .botoes-acoes button { 
+            flex: 1; 
+            margin-bottom: 0; 
+        }
+        button#btn-limpar { 
+            background-color: #6c757d; 
+        }
+        button#btn-limpar:hover { 
+            background-color: #5a6268; 
+        }
+        .resultado { 
+            margin-top: 20px; 
+            font-weight: 600; 
+            color: #84BD00; 
+            font-size: 18px; 
+            text-align: center; 
+            padding: 15px; 
+            background-color: #f0f8e6; 
+            border-radius: 8px; 
+        }
+        .grupo { 
+            margin-bottom: 25px; 
+            padding: 20px; 
+            border: 2px solid #e1e5e9; 
+            border-radius: 12px; 
+            background-color: white; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05); 
+            transition: box-shadow 0.3s ease; 
+        }
+        .grupo:hover { 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1); 
+        }
+        .titulo-curso-label { 
+            font-family: 'Inter', Arial, sans-serif; 
+            font-weight: 500; 
+            color: #84BD00; 
+            font-size: 16px; 
+            margin-bottom: 10px; 
+        }
+        .tabela-relatorio { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 15px; 
+            border-radius: 8px; 
+            overflow: hidden; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1); 
+        }
+        .tabela-relatorio th, .tabela-relatorio td { 
+            border: 1px solid #e1e5e9; 
+            padding: 12px; 
+            text-align: left; 
+            font-family: 'Inter', Arial, sans-serif; 
+        }
+        .tabela-relatorio th { 
+            background: #84BD00; 
+            color: white; 
+            font-weight: 600; 
+            font-size: 14px; 
+        }
+        .tabela-relatorio td { 
+            background: white; 
+            font-size: 14px; 
+        }
+        .tabela-relatorio tr:last-child th { 
+            background: #6ba000; 
+            font-weight: 700; 
+        }
+        .cabecalho-relatorio { margin: 10px 0 20px; }
+        .cabecalho-imagem { 
+            width: 100%; 
+            margin-bottom: 20px; 
+        }
+        .cabecalho-imagem img { 
+            width: 100%; 
+            height: auto; 
+            display: block; 
+        }
+        /* Estilos para o modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #aaa;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .close:hover {
+            color: #000;
+        }
+        
+        .modal h2 {
+            color: #84BD00;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        
+        .modal h3 {
+            color: #6d2077;
+            margin: 25px 0 15px 0;
+            font-size: 18px;
+        }
+        
+        .modal p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .modal table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        
+        .modal th, .modal td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .modal th {
+            background-color: #84BD00;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .modal tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .modal .referencias {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #e1e5e9;
+        }
+        
+        .modal .referencias h3 {
+            color: #6d2077;
+        }
+        
+        .modal .referencias ol {
+            padding-left: 20px;
+        }
+        
+        .modal .referencias li {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
+        @media print {
+            body { margin: 0; }
+            h1, form, #adicionar-recurso, button { display: none !important; }
+            .container { margin: 0; max-width: none; }
+            #resultado, #relatorio { display: block; }
+        }
+    </style>
 </head>
-
 <body>
+    <div class="container">
+        <div class="cabecalho-imagem">
+            <img src="top.png" alt="Cabeçalho da Calculadora" style="max-width: 100%; height: auto;">
+        </div>
+        <div style="text-align: center; margin: 20px 0;">
+            <button type="button" id="btn-saiba-mais" style="background-color: #6d2077; color: white; border: none; border-radius: 6px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: 'Inter', Arial, sans-serif; transition: background-color 0.3s ease;">Saiba mais</button>
+        </div>
+        <div class="conteudo-formulario">
+            <div id="cabecalho-relatorio" class="cabecalho-relatorio"></div>
+            <form id="form-carga">
+            <div class="grupo">
+                <label for="titulo-curso" class="titulo-curso-label">Título do curso:</label>
+                <input type="text" id="titulo-curso" placeholder="Ex.: Introdução à Gestão de Projetos">
+            </div>
+            <div id="recursos-container"></div>
+            <button type="button" id="adicionar-recurso">Adicionar recurso</button>
+            <button type="submit">Calcular Carga Horária</button>
+        </form>
+        <div class="resultado" id="resultado"></div>
+        <div id="relatorio"></div>
+        <div class="botoes-acoes">
+            <button type="button" id="btn-imprimir">Imprimir relatório</button>
+            <button type="button" id="btn-limpar">Limpar tudo</button>
+        </div>
+        </div>
+    </div>
+    
+    <!-- Modal Saiba Mais -->
+    <div id="modal-saiba-mais" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Como calcular a carga horária de cursos EaD</h2>
+            
+            <p>Aprender a distância exige mais do que simplesmente disponibilizar conteúdos online. A definição da carga horária de um curso EaD deve considerar não apenas a extensão dos materiais, mas também o modo como o estudante os consome e interage com eles. Diferentes formatos — síncronos ou assíncronos — demandam ritmos de estudo, níveis de autonomia e estratégias de concentração distintos. Por isso, calcular a carga horária de forma realista e adequada é essencial para garantir tanto a qualidade da formação quanto o equilíbrio entre estudo e rotina profissional dos alunos.</p>
+            
+            <p>Nosso cérebro não consegue se manter concentrado por mais de duas horas seguidas sem perder eficiência. Por isso, fazer pequenas pausas é fundamental para recuperar a energia mental, manter o foco e aproveitar melhor o aprendizado (KASTRUP; SANCOVSCHI, 2013, p. 194). Essas pausas se tornam mais frequentes quando falamos em educação profissional/corporativa, onde o estudante por vezes consome o curso em ambiente profissional e é forçado a pausar os estudos para realizar as demandas relativas ao seu trabalho. E quando falamos em estudo assíncrono, a pausa envolve a retoma posterior do conteúdo e essa retomada exige do aluno uma contextualização, uma releitura. Por isso, ao contrário da aula síncrona, ou presencial, o conteúdo assíncrono/EaD possui uma carga horária ostensiva.</p>
+            
+            <p>Outros pontos a serem considerados incluem a autonomia exigida do aluno em ambientes assíncronos. No EaD, o estudante precisa gerenciar seu próprio tempo, organizar a sequência de estudo, priorizar atividades e manter disciplina, o que aumenta naturalmente o tempo total dedicado ao estudo (Grossi, Fonseca, & Lyra, 2024, passim).</p>
+            
+            <p>Além desses fatores, é fundamental considerar as diferentes dificuldades de aprendizagem que podem impactar o tempo de estudo. Questões como a fluência na leitura, a necessidade de releitura de textos ou a adaptação a recursos multimodais influenciam diretamente a forma como cada estudante acompanha os conteúdos (Silva; Alves; Britto, 2023). Nesse contexto, as tecnologias assistivas desempenham um papel essencial, oferecendo recursos que ampliam a acessibilidade e permitem que os alunos aprendam em condições mais equitativas. Assim, ao calcular a carga horária de um curso EaD, é preciso levar em conta não apenas a estrutura pedagógica, mas também a diversidade de perfis e necessidades dos aprendizes.</p>
+            
+            <h3>Tabela de Referência para Cálculo de Carga Horária</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Recurso</th>
+                        <th>Métrica</th>
+                        <th>Baixa Complexidade</th>
+                        <th>Média Complexidade</th>
+                        <th>Alta Complexidade</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Vídeo/Podcast</td>
+                        <td>1 minuto</td>
+                        <td>1 minuto</td>
+                        <td>2 minutos</td>
+                        <td>3 minutos</td>
+                    </tr>
+                    <tr>
+                        <td>Frame/Slide</td>
+                        <td>1 frame</td>
+                        <td>5 minutos</td>
+                        <td>7 minutos</td>
+                        <td>10 minutos</td>
+                    </tr>
+                    <tr>
+                        <td>Texto/Ebook</td>
+                        <td>PPM (palavra por minuto)</td>
+                        <td>200 PPM</td>
+                        <td>150 PPM</td>
+                        <td>100 PPM</td>
+                    </tr>
+                    <tr>
+                        <td>Quiz</td>
+                        <td>questão</td>
+                        <td>5 minutos¹</td>
+                        <td>15 minutos²</td>
+                        <td>30 minutos³</td>
+                    </tr>
+                    <tr>
+                        <td>Questão discursiva</td>
+                        <td>questão</td>
+                        <td>15 minutos⁴</td>
+                        <td>30 minutos⁵</td>
+                        <td>60 minutos⁶</td>
+                    </tr>
+                    <tr>
+                        <td>Infográfico</td>
+                        <td>1 infográfico</td>
+                        <td>20 minutos</td>
+                        <td>40 minutos</td>
+                        <td>60 minutos</td>
+                    </tr>
+                    <tr>
+                        <td>Imagem</td>
+                        <td>1 imagem</td>
+                        <td>3 minutos</td>
+                        <td>5 minutos</td>
+                        <td>8 minutos</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div style="font-size: 12px; margin-top: 15px; color: #666;">
+                <p><strong>Notas:</strong></p>
+                <p>¹ Questão que estimule o aluno a recordar e compreender o conteúdo já estudado, contemplando as duas primeiras etapas da Taxonomia de Bloom.</p>
+                <p>² Questão que leve o aluno a aplicar os conhecimentos adquiridos em situações práticas e a analisar informações, identificando relações, padrões ou diferenças.</p>
+                <p>³ Questões que exijam maior esforço cognitivo, incentivando o aluno a avaliar criticamente situações e a criar soluções ou propostas originais, de acordo com as duas últimas etapas da Taxonomia de Bloom (avaliar e criar).</p>
+                <p>⁴ Questão discursiva que estimule o aluno a recordar e compreender o conteúdo já estudado, identificando conceitos e explicando ideias centrais.</p>
+                <p>⁵ Questão discursiva que leve o aluno a aplicar conhecimentos adquiridos em situações práticas e a analisar informações, identificando relações, padrões ou diferenças.</p>
+                <p>⁶ Questão discursiva que exija maior esforço cognitivo, incentivando o aluno a avaliar criticamente situações e a criar soluções ou propostas originais.</p>
+            </div>
+            
+            <div class="referencias">
+                <h3>REFERÊNCIAS BIBLIOGRÁFICAS</h3>
+                <ol>
+                    <li>BRYSBAERT, Marc. How many words do we read per minute? A review and meta-analysis of reading rate. Psychonomic Bulletin & Review, [S.l.], v. 27, n. 1, p. 1-11, 2020. Disponível em: https://doi.org/10.3758/s13423-019-01690-4. Acesso em: 19 ago. 2025.</li>
+                    <li>GROSSI, Marcia Gorett Ribeiro; FONSECA, Renata Gadoni Porto; LYRA, Letícia Ribeiro. O lugar da autonomia na Educação a Distância. Revista Brasileira de Aprendizagem Aberta e a Distância, [S. l.], v. 23, n. Especial, 2024. DOI: 10.17143/rbaad.v23iEspecial.704. Disponível em: https://seer.abed.net.br/RBAAD/article/view/704. Acesso em: 18 ago. 2025.</li>
+                    <li>MADRUGA, Roberto. Como calcular a carga horária de estudo para cursos online. ConQuist. Disponível em: https://conquist.com.br/labs-de-inovacao/como-calcular-a-carga-horaria-de-estudo-para-cursos-online/?utm_source=chatgpt.com. Acesso em: 19 ago. 2025.</li>
+                    <li>SANCOVSCHI, B.; KASTRUP, V. Práticas de estudo contemporâneas e a aprendizagem da atenção. Psicologia & Sociedade, v. 25, n. 1, p. 193–202, 2013.</li>
+                    <li>SILVA, S. L. DA .; ALVES, L. M.; BRITTO, D. B. DE O. E .. Perfil da fluência na fala espontânea, leitura e no reconto de textos de adultos que gaguejam. CoDAS, v. 35, n. 5, p. e20220009, 2023.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const containerRecursos = document.getElementById('recursos-container');
+        const botaoAdicionar = document.getElementById('adicionar-recurso');
 
-<div class="container">
+        // Tabela de referência de conversão
+        const tabela = {
+            video: { baixa: 1, media: 2, alta: 3 },
+            slide: { baixa: 5, media: 7, alta: 10 },
+            texto: { baixa: 200, media: 150, alta: 100 },
+            quiz: { baixa: 5, media: 15, alta: 30 },
+            discursiva: { baixa: 15, media: 30, alta: 60 },
+            infografico: { baixa: 20, media: 40, alta: 60 },
+            imagem: { baixa: 3, media: 5, alta: 8 }
+        };
 
-<div class="logo">
-<img src="logo-beehome.png" alt="Beehome">
-<div class="logo-text">beehome</div>
-</div>
+        function criarGrupoRecurso() {
+            const grupo = document.createElement('div');
+            grupo.className = 'grupo grupo-recurso';
+            grupo.innerHTML = `
+                <label>Recurso:</label>
+                <select class="recurso" required>
+                    <option value="">Selecione</option>
+                    <option value="video">Vídeo/Podcast</option>
+                    <option value="slide">Frame/Slide</option>
+                    <option value="texto">Texto/Ebook</option>
+                    <option value="quiz">Quiz</option>
+                    <option value="discursiva">Questão discursiva</option>
+                    <option value="infografico">Infográfico</option>
+                    <option value="imagem">Imagem</option>
+                </select>
 
-<div class="label">SEU ENDEREÇO DE ACESSO</div>
+                <label>Complexidade:</label>
+                <select class="complexidade" required>
+                    <option value="">Selecione</option>
+                    <option value="baixa">Baixa</option>
+                    <option value="media">Média</option>
+                    <option value="alta">Alta</option>
+                </select>
 
-<div class="input-box">
-<input type="text" placeholder="Digite o endereço...">
-<div class="domain">.mybeehome.com</div>
-</div>
+                <div class="grupo-metrica"></div>
+                <button type="button" class="remover">Remover</button>
+            `;
 
-<div class="helper">
-Digite o nome do seu domínio, sem o .mybeehome.com. Não digite aqui o seu email ou chave de acesso, essa informação será solicitada na próxima tela
-</div>
+            const selectRecurso = grupo.querySelector('select.recurso');
+            selectRecurso.addEventListener('change', function() {
+                atualizarMetricaDoGrupo(grupo, selectRecurso.value);
+            });
 
-<button class="button">PRÓXIMO</button>
+            const botaoRemover = grupo.querySelector('button.remover');
+            botaoRemover.addEventListener('click', function() {
+                grupo.remove();
+            });
 
-</div>
+            containerRecursos.appendChild(grupo);
+        }
 
-<div class="footer">
-© 2026 Beehome. Todos os direitos reservados
-</div>
+        function atualizarMetricaDoGrupo(grupo, recurso) {
+            const alvo = grupo.querySelector('.grupo-metrica');
+            alvo.innerHTML = '';
+            if (!recurso) return;
 
+            if (recurso === 'video') {
+                alvo.innerHTML = `
+                    <label>Duração total (em minutos):</label>
+                    <input type="number" class="campo" min="1" required>
+                `;
+            } else if (recurso === 'slide') {
+                alvo.innerHTML = `
+                    <label>Quantidade de frames/slides:</label>
+                    <input type="number" class="campo" min="1" required>
+                `;
+            } else if (recurso === 'texto') {
+                alvo.innerHTML = `
+                    <label>Cole o texto:</label>
+                    <textarea class="campo-texto" rows="6" placeholder="Cole o texto aqui..." required></textarea>
+                    <small class="contador">Palavras: 0</small>
+                `;
+                const textarea = alvo.querySelector('.campo-texto');
+                const contador = alvo.querySelector('.contador');
+                textarea.addEventListener('input', function() {
+                    const qtd = contarPalavras(textarea.value);
+                    contador.textContent = `Palavras: ${qtd}`;
+                });
+            } else if (recurso === 'quiz') {
+                alvo.innerHTML = `
+                    <label>Quantidade de questões (quiz):</label>
+                    <input type="number" class="campo" min="1" required>
+                `;
+            } else if (recurso === 'discursiva') {
+                alvo.innerHTML = `
+                    <label>Quantidade de questões discursivas:</label>
+                    <input type="number" class="campo" min="1" required>
+                `;
+            } else if (recurso === 'infografico') {
+                alvo.innerHTML = `
+                    <label>Quantidade de infográficos:</label>
+                    <input type="number" class="campo" min="1" required>
+                `;
+            } else if (recurso === 'imagem') {
+                alvo.innerHTML = `
+                    <label>Quantidade de imagens:</label>
+                    <input type="number" class="campo" min="1" required>
+                `;
+            }
+        }
+
+        botaoAdicionar.addEventListener('click', function() {
+            criarGrupoRecurso();
+        });
+
+        // Cria um grupo inicial ao carregar
+        criarGrupoRecurso();
+
+        function formatarMinutos(minutos) {
+            const horas = Math.floor(minutos / 60);
+            const minutosRestantes = minutos % 60;
+            if (horas > 0) {
+                return `${minutos} minutos (${horas} hora(s) e ${minutosRestantes} minuto(s))`;
+            }
+            return `${minutos} minutos`;
+        }
+
+        function formatarDataBrasileira(data) {
+            const dia = String(data.getDate()).padStart(2, '0');
+            const mes = String(data.getMonth() + 1).padStart(2, '0');
+            const ano = data.getFullYear();
+            return `${dia}/${mes}/${ano}`;
+        }
+
+        const rotulosRecurso = {
+            video: 'Vídeo/Podcast',
+            slide: 'Frame/Slide',
+            texto: 'Texto/Ebook',
+            quiz: 'Quiz',
+            discursiva: 'Questão discursiva',
+            infografico: 'Infográfico',
+            imagem: 'Imagem'
+        };
+
+        function contarPalavras(texto) {
+            if (!texto) return 0;
+            const normalizado = texto
+                .replace(/[\n\r\t]+/g, ' ')
+                .trim();
+            if (!normalizado) return 0;
+            return normalizado.split(/\s+/).filter(Boolean).length;
+        }
+
+        const botaoImprimir = document.getElementById('btn-imprimir');
+        botaoImprimir.addEventListener('click', function() {
+            const relatorioEl = document.getElementById('relatorio');
+            const temConteudo = relatorioEl && relatorioEl.innerHTML.trim().length > 0;
+            if (!temConteudo) {
+                alert('Calcule a carga horária antes de imprimir o relatório.');
+                return;
+            }
+            window.print();
+        });
+
+        const botaoLimpar = document.getElementById('btn-limpar');
+        botaoLimpar.addEventListener('click', function() {
+            if (confirm('Tem certeza que deseja limpar todos os dados? Esta ação não pode ser desfeita.')) {
+                // Limpa o título do curso
+                document.getElementById('titulo-curso').value = '';
+                
+                // Remove todos os grupos de recursos
+                const grupos = document.querySelectorAll('.grupo-recurso');
+                grupos.forEach(grupo => grupo.remove());
+                
+                // Limpa o resultado e relatório
+                document.getElementById('resultado').textContent = '';
+                document.getElementById('relatorio').innerHTML = '';
+                document.getElementById('cabecalho-relatorio').innerHTML = '';
+                document.getElementById('cabecalho-relatorio').style.display = 'none';
+                
+                // Cria um novo grupo inicial
+                criarGrupoRecurso();
+                
+                alert('Todos os dados foram limpos com sucesso!');
+            }
+        });
+
+        document.getElementById('form-carga').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const grupos = document.querySelectorAll('.grupo-recurso');
+            if (grupos.length === 0) {
+                document.getElementById('resultado').textContent = 'Adicione ao menos um recurso.';
+                return;
+            }
+
+            let totalMinutos = 0;
+            let indiceGrupo = 0;
+            const acumuladoPorTipo = { video: 0, slide: 0, texto: 0, quiz: 0, discursiva: 0, infografico: 0, imagem: 0 };
+
+            for (const grupo of grupos) {
+                indiceGrupo++;
+                const recurso = grupo.querySelector('select.recurso').value;
+                const complexidade = grupo.querySelector('select.complexidade').value;
+
+                if (!recurso || !complexidade) {
+                    document.getElementById('resultado').textContent = `No recurso ${indiceGrupo}, selecione o recurso e a complexidade.`;
+                    return;
+                }
+
+                let minutos = 0;
+                if (recurso === 'texto') {
+                    const textarea = grupo.querySelector('.grupo-metrica textarea');
+                    const numPalavras = contarPalavras(textarea ? textarea.value : '');
+                    if (numPalavras <= 0) {
+                        document.getElementById('resultado').textContent = `No recurso ${indiceGrupo}, cole um texto válido.`;
+                    return;
+                }
+                    minutos = Math.ceil(numPalavras / tabela.texto[complexidade]);
+                } else {
+                    const campo = grupo.querySelector('.grupo-metrica input');
+                    const valor = campo ? parseInt(campo.value, 10) : NaN;
+                    if (isNaN(valor) || valor <= 0) {
+                        document.getElementById('resultado').textContent = `No recurso ${indiceGrupo}, informe um valor válido para a métrica.`;
+                    return;
+                }
+
+                    if (recurso === 'video') {
+                        minutos = valor * tabela.video[complexidade];
+                    } else if (recurso === 'slide') {
+                        minutos = valor * tabela.slide[complexidade];
+            } else if (recurso === 'quiz') {
+                        minutos = valor * tabela.quiz[complexidade];
+            } else if (recurso === 'discursiva') {
+                        minutos = valor * tabela.discursiva[complexidade];
+                    } else if (recurso === 'infografico') {
+                        minutos = valor * tabela.infografico[complexidade];
+                    } else if (recurso === 'imagem') {
+                        minutos = valor * tabela.imagem[complexidade];
+                    }
+                }
+
+                totalMinutos += minutos;
+                if (acumuladoPorTipo[recurso] !== undefined) {
+                    acumuladoPorTipo[recurso] += minutos;
+                }
+            }
+
+            const horas = Math.floor(totalMinutos / 60);
+            const minutosRestantes = totalMinutos % 60;
+
+            let resultado = `Carga horária total: ${totalMinutos} minutos`;
+            if (horas > 0) {
+                resultado += ` (${horas} hora(s) e ${minutosRestantes} minuto(s))`;
+            }
+
+            document.getElementById('resultado').textContent = resultado;
+
+            // Monta relatório detalhado por tipo
+            const tipos = ['video', 'slide', 'texto', 'quiz', 'discursiva', 'infografico', 'imagem'];
+            let relatorioHTML = '<h3>Relatório por tipo de recurso</h3>';
+            relatorioHTML += '<table class="tabela-relatorio">';
+            relatorioHTML += '<thead><tr><th>Tipo</th><th>Tempo</th></tr></thead><tbody>';
+            for (const tipo of tipos) {
+                const minutosTipo = acumuladoPorTipo[tipo];
+                if (minutosTipo > 0) {
+                    relatorioHTML += `<tr><td>${rotulosRecurso[tipo]}</td><td>${formatarMinutos(minutosTipo)}</td></tr>`;
+                }
+            }
+            relatorioHTML += `<tr><th>Total</th><th>${formatarMinutos(totalMinutos)}</th></tr>`;
+            relatorioHTML += '</tbody></table>';
+            document.getElementById('relatorio').innerHTML = relatorioHTML;
+
+            // Atualiza cabeçalho do relatório com título e data
+            const cabecalho = document.getElementById('cabecalho-relatorio');
+            const titulo = (document.getElementById('titulo-curso').value || '').trim();
+            const dataStr = formatarDataBrasileira(new Date());
+            const tituloFinal = titulo || 'Relatório de Carga Horária';
+            cabecalho.innerHTML = `<h2>${tituloFinal}</h2><div>Data: ${dataStr}</div>`;
+            cabecalho.style.display = 'block';
+        });
+        
+        // Funcionalidade do modal "Saiba Mais"
+        const modal = document.getElementById('modal-saiba-mais');
+        const btnSaibaMais = document.getElementById('btn-saiba-mais');
+        const span = document.getElementsByClassName('close')[0];
+        
+        // Abrir modal
+        btnSaibaMais.onclick = function() {
+            modal.style.display = 'block';
+        }
+        
+        // Fechar modal com X
+        span.onclick = function() {
+            modal.style.display = 'none';
+        }
+        
+        // Fechar modal clicando fora dele
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+        
+        // Fechar modal com ESC
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && modal.style.display === 'block') {
+                modal.style.display = 'none';
+            }
+        });
+    </script>
 </body>
 </html>
+
